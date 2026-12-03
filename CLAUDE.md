@@ -1,0 +1,32 @@
+# Site da MYLAB (mylab.marketing)
+
+Site institucional da MYLAB Marketing. Estático, sem build: `index.html` é o site inteiro (HTML, CSS e JS num arquivo).
+
+## Publicação
+- GitHub Pages, a partir da branch **`gh-pages`** (o Pages foi ligado sozinho quando essa branch subiu, em 03/12/2026).
+  A `main` é a branch padrão e guarda a mesma árvore: enviar sempre para as duas
+  (`git push origin main main:gh-pages`).
+- Domínio: `mylab.marketing` (arquivo `CNAME`). Registro na Hostinger, **DNS servido pela Wix**
+  (Domínios › ⋯ › Gerenciar registros DNS). Raiz: quatro registros A para o GitHub Pages
+  (185.199.108.153, .109.153, .110.153, .111.153); `www`: CNAME para `mayaralveloso-dev.github.io`.
+- O sistema da MYLAB mora em `app.`, `you.` e `proposta.mylab.marketing` (Lovable, repositório
+  `mylab-portal-do-cliente`). **Nunca mexer nesses registros** ao cuidar do site.
+- Sem o domínio, o endereço é `https://mayaralveloso-dev.github.io/mylab-site/`. Todos os caminhos do
+  `index.html` são relativos, para funcionar nos dois.
+
+## Regras da marca
+- Sempre escala de cinza; rosa pink `#f6006c` só como destaque. Gradiente em momentos estratégicos.
+- New Black nos títulos (sempre em maiúsculas), Owners no corpo.
+- "MYLAB" sempre em maiúsculas.
+- Textos sem gerúndio, frases curtas, poucas exclamações, sem tom motivacional genérico.
+
+## Como o index.html funciona
+- Listas editáveis no fim do arquivo: `CONFIG` (WhatsApp), `SERVICOS`, `CASES`, `CLIENTES`, `TIME`.
+- Fotos entram só pelo nome do arquivo em `assets/fotos/` (ver README). Sem o arquivo, fica o gradiente.
+  No time, sem retrato aparecem as iniciais.
+- `<body class="publico">` esconde os avisos internos ("falta a foto", "rascunho · revisar"). A prévia de
+  trabalho (artefato do Claude) roda sem essa classe, para os avisos aparecerem.
+- Serviços: roda de palavras presa na tela (`#svTrack`, `PASSO`); o fundo troca de foto e a palavra do
+  centro tem 100% de opacidade. Cada serviço tem foto em pé (`NOME.jpg`) e deitada (`NOME-h.jpg`).
+- Fundo: gradiente fluido em WebGL (`canvas#g`), fixo atrás do site inteiro.
+- Não reintroduzir fotos em arco ("formato de janela"): a Mayara pediu retângulo de cantos arredondados.

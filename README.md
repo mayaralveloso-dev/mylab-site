@@ -1,7 +1,7 @@
 # MYLAB · site
 
 Site da MYLAB Marketing, publicado em **https://mylab.marketing** pelo GitHub Pages.
-Cada envio para a branch `main` publica o site em um ou dois minutos.
+O site publica a partir da branch `gh-pages`; a `main` guarda a mesma versão. Cada envio para a `gh-pages` vai ao ar em um ou dois minutos.
 
 ## O que tem aqui
 
@@ -9,7 +9,7 @@ Cada envio para a branch `main` publica o site em um ou dois minutos.
 - `assets/fonts/`: New Black (títulos) e Owners (corpo).
 - `assets/video/`: vídeo da abertura. `hero-h.mp4` (deitado, computador) e `hero-v.mp4` (em pé, celular), com a imagem de espera de cada um.
 - `assets/fotos/`: fotos do site (ver a lista abaixo).
-- `CNAME`: o domínio do site. Não apagar.
+- `CNAME`: o domínio do site (entra quando o DNS aponta para o GitHub). Não apagar.
 - `404.html`, `robots.txt`, `sitemap.xml`: página de erro e arquivos para o Google.
 
 ## Identidade
