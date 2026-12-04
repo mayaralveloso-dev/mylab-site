@@ -299,6 +299,51 @@ if(location.protocol==='http:'&&/(^|\.)mylab\.marketing$/.test(location.hostname
   footer{padding:40px var(--pad);padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
   .flogo{display:block;height:44px;color:var(--text);flex-basis:100%}
 
+  /* ---------- CONVERSA · popup do "Agende uma conversa" ---------- */
+  html.conv-aberta{overflow:hidden}
+  .conv{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:var(--pad);opacity:0;transition:opacity .35s}
+  .conv[hidden],.conv [hidden]{display:none}
+  .conv.on{opacity:1}
+  .conv .veil{position:absolute;inset:0;background:rgba(6,6,6,.7);-webkit-backdrop-filter:blur(16px) saturate(.6);backdrop-filter:blur(16px) saturate(.6)}
+  .conv .box{position:relative;width:min(540px,100%);max-height:calc(100svh - 2*var(--pad));overflow-y:auto;overscroll-behavior:contain;
+    background:radial-gradient(120% 90% at 85% 0%,#3d3d40 0%,#1b1b1c 46%,#0b0b0b 100%);border:1px solid var(--line);border-radius:var(--r);
+    padding:clamp(22px,3.2vw,36px);box-shadow:0 40px 120px rgba(0,0,0,.6);transform:translateY(28px) scale(.98);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .conv.on .box{transform:none}
+  .conv .top{display:flex;justify-content:space-between;align-items:center}
+  .conv .x{width:40px;height:40px;margin:-8px -8px 0 0;border:0;border-radius:50%;background:transparent;color:var(--text);font:300 28px/1 var(--body);cursor:pointer;opacity:.7}
+  .conv .x:hover{opacity:1;background:rgba(255,255,255,.08)}
+  .conv .prog{display:flex;gap:6px;margin:14px 0 clamp(22px,3vw,32px)}
+  .conv .prog i{flex:1;height:2px;border-radius:2px;background:var(--line);transition:background .4s}
+  .conv .prog i.on{background:#fff}
+  .conv .passo{display:none}
+  .conv .passo.on{display:block;animation:convIn .45s cubic-bezier(.2,.7,.2,1)}
+  @keyframes convIn{from{opacity:0;transform:translateX(18px)}}
+  .conv h2{font-family:var(--display);font-weight:600;font-size:clamp(30px,4.6vw,46px);line-height:.92;letter-spacing:-.04em;text-transform:uppercase}
+  .conv .sub{margin-top:12px;color:rgba(242,242,242,.72);line-height:1.45;max-width:38ch}
+  .conv .sub a{color:#fff}
+  .conv label,.conv .grupo{display:block;margin-top:22px}
+  .conv label .mono,.conv .grupo > .mono{display:block;margin-bottom:8px}
+  .conv input,.conv textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.28);border-radius:0;color:var(--text);font:400 18px/1.4 var(--body);padding:8px 0 10px;outline:0;transition:border-color .25s;resize:none}
+  .conv input::placeholder,.conv textarea::placeholder{color:rgba(242,242,242,.32)}
+  .conv input:focus,.conv textarea:focus{border-bottom-color:#fff}
+  .conv .opc{display:flex;flex-wrap:wrap;gap:8px}
+  .conv .op{border:1px solid rgba(255,255,255,.26);background:transparent;color:var(--text);border-radius:999px;padding:11px 16px;font:400 15px/1 var(--body);letter-spacing:.01em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .conv .op:hover{border-color:#fff}
+  .conv .op[aria-pressed="true"]{background:#f2f2f2;border-color:#f2f2f2;color:#0a0a0a}
+  .conv .erro{min-height:18px;margin-top:18px;color:var(--accent)}
+  .conv .acoes{display:flex;gap:12px;justify-content:flex-end;align-items:center;margin-top:10px}
+  .conv .acoes .cta{border:0;cursor:pointer;font:400 16px/1 var(--body)}
+  .conv .volta{margin-right:auto;border:0;background:transparent;color:var(--muted);font:400 15px/1 var(--body);cursor:pointer;padding:12px 4px}
+  .conv .volta:hover{color:#fff}
+  .conv .pula{display:block;margin-top:20px;text-align:center;text-decoration:none}
+  .conv .pula:hover{color:#fff}
+  @media(max-width:600px){.conv{padding:0;place-items:end stretch}
+    .conv .box{width:100%;max-height:92svh;border-radius:var(--r) var(--r) 0 0;border-bottom:0;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(60px)}
+    .conv .acoes .cta{flex:1;text-align:center}
+    .conv .prog{margin-bottom:18px}.conv label,.conv .grupo{margin-top:16px}.conv .erro{margin-top:10px;min-height:16px}.conv .pula{margin-top:14px}}
+  @media (prefers-reduced-motion:reduce){.conv,.conv .box{transition:none}.conv .passo.on{animation:none}}
+
+
   /* revelar no scroll */
   .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
   .rv.in{opacity:1;transform:none}
@@ -564,16 +609,165 @@ if(location.protocol==='http:'&&/(^|\.)mylab\.marketing$/.test(location.hostname
   <a class="mono" href="#" style="text-decoration:none">Voltar ao topo ↑</a>
 </footer>
 
+<!-- CONVERSA · popup do "Agende uma conversa". Três perguntas e, no fim, o WhatsApp do comercial abre com as respostas.
+     As opções das perguntas ficam em CONFIG, no script logo abaixo. Nada fica guardado no site. -->
+<div class="conv" id="conv" role="dialog" aria-modal="true" aria-labelledby="convT" hidden>
+  <div class="veil" data-fechar></div>
+  <form class="box" id="convF" novalidate>
+    <div class="top"><span class="mono" id="convN">01 / 03</span><button type="button" class="x" data-fechar aria-label="Fechar">×</button></div>
+    <div class="prog" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <section class="passo" data-passo="1">
+      <h2 id="convT">Vamos conversar</h2>
+      <p class="sub">Três perguntas rápidas e a conversa já começa no ponto.</p>
+      <label><span class="mono">Seu nome</span><input name="nome" autocomplete="name"></label>
+      <label><span class="mono">WhatsApp</span><input name="fone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(47) 99999-9999"></label>
+    </section>
+
+    <section class="passo" data-passo="2">
+      <h2>Sobre a empresa</h2>
+      <label><span class="mono">Nome da empresa</span><input name="empresa" autocomplete="organization"></label>
+      <div class="grupo"><span class="mono" id="lbEq">Quantas pessoas trabalham nela?</span><div class="opc" id="chEq" role="group" aria-labelledby="lbEq"></div></div>
+    </section>
+
+    <section class="passo" data-passo="3">
+      <h2>O que você precisa hoje?</h2>
+      <div class="grupo"><span class="mono" id="lbPr">Pode marcar mais de uma opção</span><div class="opc" id="chPr" role="group" aria-labelledby="lbPr"></div></div>
+      <label><span class="mono">Quer contar mais? (opcional)</span><textarea name="detalhe" rows="2"></textarea></label>
+    </section>
+
+    <section class="passo" data-passo="4">
+      <h2>Pronto.</h2>
+      <p class="sub">O WhatsApp abriu com as suas respostas escritas. É só enviar a mensagem.</p>
+      <p class="sub"><a id="convL" href="#" target="_blank" rel="noopener">Não abriu? Toque aqui.</a></p>
+    </section>
+
+    <p class="erro mono" id="convE" role="alert"></p>
+    <div class="acoes">
+      <button type="button" class="volta" id="convV">Voltar</button>
+      <button type="submit" class="cta" id="convA">Continuar</button>
+    </div>
+    <a class="pula mono" id="convP" href="#" target="_blank" rel="noopener">Prefiro falar direto no WhatsApp</a>
+  </form>
+</div>
+
+
 <script>
 /* ===================== CONFIGURAÇÃO ===================== */
 const CONFIG = {
   whatsapp: '5547996188385',   // WhatsApp do comercial: DDI + DDD + número, só dígitos
-  mensagem: 'Olá, MYLAB! Vim pelo site e quero conversar sobre a minha marca.'
+  mensagem: 'Olá, MYLAB! Vim pelo site e quero conversar sobre a minha marca.',   // usada em "Prefiro falar direto no WhatsApp"
+  /* Perguntas do popup "Agende uma conversa". Para mudar uma opção, é só editar a lista. */
+  equipe: ['Só eu', '2 a 5', '6 a 20', '21 a 50', 'Mais de 50'],
+  precisa: ['Conteúdo para as redes todo mês', 'Vídeo institucional', 'Identidade visual', 'Site ou landing page', 'Fotos', 'Ainda não sei'],
 };
-document.querySelectorAll('[data-whats]').forEach(a => {
-  a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.mensagem)}`;
-  a.target = '_blank'; a.rel = 'noopener';
-});
+const zap = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+
+/* ===================== CONVERSA (popup) =====================
+   Todo botão com data-whats abre o popup. As respostas não ficam guardadas em lugar nenhum:
+   elas só entram na mensagem que o WhatsApp abre no fim. Sem JavaScript, o botão leva direto ao WhatsApp. */
+(function conversa(){
+  const el = document.getElementById('conv'), form = document.getElementById('convF'), f = form.elements;
+  const passos = [...el.querySelectorAll('.passo')], barras = el.querySelectorAll('.prog i');
+  const num = document.getElementById('convN'), erro = document.getElementById('convE'), volta = document.getElementById('convV'),
+        avanca = document.getElementById('convA'), pula = document.getElementById('convP'), link = document.getElementById('convL'),
+        eq = document.getElementById('chEq'), pr = document.getElementById('chPr');
+  let passo = 1, quem = null;
+
+  const opcoes = (box, itens, varias) => {
+    box.innerHTML = itens.map(t => `<button type="button" class="op" aria-pressed="false">${t}</button>`).join('');
+    box.addEventListener('click', e => {
+      const b = e.target.closest('.op'); if (!b) return;
+      if (varias) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+      else box.querySelectorAll('.op').forEach(o => o.setAttribute('aria-pressed', o === b));
+      erro.textContent = '';
+    });
+  };
+  opcoes(eq, CONFIG.equipe, false); opcoes(pr, CONFIG.precisa, true);
+  const marcadas = box => [...box.querySelectorAll('.op[aria-pressed="true"]')].map(b => b.textContent);
+
+  /* telefone: (47) 99999-9999 enquanto a pessoa digita */
+  f.fone.addEventListener('input', () => {
+    const d = f.fone.value.replace(/\D/g, '').slice(0, 11);
+    f.fone.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
+  });
+
+  /* o que falta em cada passo: [onde pôr o cursor, frase] */
+  const falta = n => {
+    if (n === 1){
+      if (f.nome.value.trim().length < 2) return [f.nome, 'Falta o seu nome.'];
+      if (f.fone.value.replace(/\D/g, '').length < 10) return [f.fone, 'Confira o WhatsApp, com o DDD.'];
+    }
+    if (n === 2){
+      if (f.empresa.value.trim().length < 2) return [f.empresa, 'Falta o nome da empresa.'];
+      if (!marcadas(eq).length) return [eq.querySelector('.op'), 'Marque quantas pessoas trabalham na empresa.'];
+    }
+    if (n === 3 && !marcadas(pr).length && !f.detalhe.value.trim()) return [pr.querySelector('.op'), 'Marque uma opção ou conte em uma frase.'];
+    return null;
+  };
+
+  const texto = () => [
+    'Olá, MYLAB! Vim pelo site e quero conversar.', '',
+    `*Nome:* ${f.nome.value.trim()}`,
+    `*WhatsApp:* ${f.fone.value}`,
+    `*Empresa:* ${f.empresa.value.trim()}`,
+    `*Pessoas na empresa:* ${marcadas(eq)[0]}`,
+    marcadas(pr).length ? `*Preciso de:* ${marcadas(pr).join(', ')}` : null,
+    f.detalhe.value.trim() ? `*Detalhe:* ${f.detalhe.value.trim()}` : null,
+  ].filter(l => l !== null).join('\n');
+
+  const mostra = n => {
+    passo = n; const fim = n === 4;
+    passos.forEach(p => p.classList.toggle('on', +p.dataset.passo === n));
+    barras.forEach((b, i) => b.classList.toggle('on', i < Math.min(n, 3)));
+    num.textContent = fim ? 'Conversa' : `0${n} / 03`;
+    volta.hidden = n === 1 || fim; pula.hidden = fim;
+    avanca.textContent = fim ? 'Fechar' : n === 3 ? 'Enviar pelo WhatsApp' : 'Continuar';
+    erro.textContent = '';
+    const alvo = fim ? avanca : passos[n - 1].querySelector('input,.op');
+    setTimeout(() => alvo && alvo.focus({ preventScroll: true }), 80);
+  };
+  const abre = de => {
+    quem = de || document.activeElement;
+    el.hidden = false; document.documentElement.classList.add('conv-aberta');
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
+    mostra(passo === 4 ? 1 : passo);
+  };
+  const fecha = () => {
+    el.classList.remove('on'); document.documentElement.classList.remove('conv-aberta');
+    setTimeout(() => { el.hidden = true; }, 360);
+    if (quem && quem.focus) quem.focus({ preventScroll: true });
+  };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (passo === 4) return fecha();
+    const x = falta(passo);
+    if (x){ erro.textContent = x[1]; if (x[0]) x[0].focus(); return; }
+    if (passo < 3) return mostra(passo + 1);
+    const url = zap(texto()); link.href = url;
+    window.open(url, '_blank', 'noopener');
+    mostra(4);
+  });
+  volta.addEventListener('click', () => mostra(Math.max(1, passo - 1)));
+  el.querySelectorAll('[data-fechar]').forEach(b => b.addEventListener('click', fecha));
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Escape') return fecha();
+    if (e.key !== 'Tab') return;
+    const fs = [...el.querySelectorAll('button,input,textarea,a[href]')].filter(x => !x.disabled && x.offsetParent !== null);
+    if (!fs.length) return;
+    const a = fs[0], z = fs[fs.length - 1];
+    if (e.shiftKey && document.activeElement === a){ e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z){ e.preventDefault(); a.focus(); }
+  });
+
+  pula.href = zap(CONFIG.mensagem);
+  document.querySelectorAll('[data-whats]').forEach(a => {
+    a.href = zap(CONFIG.mensagem); a.target = '_blank'; a.rel = 'noopener';
+    a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); abre(a); });
+  });
+})();
+
 document.getElementById('yr').textContent = new Date().getFullYear();
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 

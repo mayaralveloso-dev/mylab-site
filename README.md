@@ -23,11 +23,16 @@ O site publica a partir da branch `gh-pages`; a `main` guarda a mesma versão. C
 | O que | Procure por |
 | --- | --- |
 | WhatsApp do botão | `CONFIGURAÇÃO` |
+| Perguntas do popup "Agende uma conversa" | `CONFIGURAÇÃO` (listas `equipe` e `precisa`) |
 | Serviços da roda de palavras | `const SERVICOS` |
 | Velocidade da roda | `PASSO` |
 | Cases | `const CASES` |
 | Marcas atendidas | `const CLIENTES` |
 | Time | `const TIME` |
+
+## Agende uma conversa
+
+Os botões "Agende uma conversa" e "Contato" abrem um popup com três perguntas: nome e WhatsApp, empresa e quantidade de pessoas, o que a pessoa precisa hoje. No fim, o WhatsApp do comercial abre com as respostas escritas na mensagem. O site não guarda nada: as respostas só existem nessa mensagem. Quem preferir pula as perguntas pelo link "Prefiro falar direto no WhatsApp".
 
 ## Fotos: é só salvar com o nome certo
 

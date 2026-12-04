@@ -35,4 +35,11 @@ Site institucional da MYLAB Marketing. Estático, sem build: `index.html` é o s
 - Serviços: roda de palavras presa na tela (`#svTrack`, `PASSO`); o fundo troca de foto e a palavra do
   centro tem 100% de opacidade. Cada serviço tem foto em pé (`NOME.jpg`) e deitada (`NOME-h.jpg`).
 - Fundo: gradiente fluido em WebGL (`canvas#g`), fixo atrás do site inteiro.
+- Conversa: todo elemento com `data-whats` abre o popup `#conv` (três passos; opções em `CONFIG.equipe` e
+  `CONFIG.precisa`). No fim abre `wa.me` com as respostas na mensagem. Nada é guardado nem enviado a servidor.
+  Sem JavaScript, o `href` leva direto ao WhatsApp.
+- Fontes em teste (04/12/2026): a Mayara avalia trocar o corpo para Mozilla Text (aberta, OFL) ou Britanica (paga,
+  Monotype) e pôr os subtítulos em Coftein (paga, Burntilldead). O painel de teste só existe na prévia do Claude
+  (blocos `TESTE:INICIO`/`TESTE:FIM` do código-fonte, que a montagem tira do site publicado). Fonte paga só entra
+  no site com licença de web e o arquivo enviado por ela.
 - Não reintroduzir fotos em arco ("formato de janela"): a Mayara pediu retângulo de cantos arredondados.
