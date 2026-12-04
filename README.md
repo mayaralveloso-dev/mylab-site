@@ -6,7 +6,7 @@ O site publica a partir da branch `gh-pages`; a `main` guarda a mesma versão. C
 ## O que tem aqui
 
 - `index.html`: o site inteiro (texto, estilo e script em um arquivo só).
-- `assets/fonts/`: New Black (títulos) e Owners (corpo).
+- `assets/fonts/`: New Black (títulos) e Mozilla Text (corpo, fonte aberta). A Clash Display (subtítulos e frases de efeito) não fica aqui: o site busca na Fontshare.
 - `assets/video/`: vídeo da abertura. `hero-h.mp4` (deitado, computador) e `hero-v.mp4` (em pé, celular), com a imagem de espera de cada um.
 - `assets/fotos/`: fotos do site (ver a lista abaixo).
 - `CNAME`: o domínio do site (entra quando o DNS aponta para o GitHub). Não apagar.

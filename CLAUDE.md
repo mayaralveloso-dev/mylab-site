@@ -22,7 +22,10 @@ Site institucional da MYLAB Marketing. Estático, sem build: `index.html` é o s
 
 ## Regras da marca
 - Sempre escala de cinza; rosa pink `#f6006c` só como destaque. Gradiente em momentos estratégicos.
-- New Black nos títulos (sempre em maiúsculas), Owners no corpo.
+- Fontes (decisão da Mayara em 04/12/2026): **New Black** nos títulos (sempre em maiúsculas); **Clash Display**
+  nos subtítulos (Medium, a linha abaixo de cada título e o "Clareza criativa." da abertura) e nas frases de
+  efeito (Bold: "Avesso a marcas mornas", frases de fecho, faixa que corre, "Criamos marcas que duram");
+  **Mozilla Text** no corpo, com as letras um pouco mais juntas (`letter-spacing:-.01em` no `body`).
 - "MYLAB" sempre em maiúsculas.
 - Textos sem gerúndio, frases curtas, poucas exclamações, sem tom motivacional genérico.
 
@@ -38,8 +41,11 @@ Site institucional da MYLAB Marketing. Estático, sem build: `index.html` é o s
 - Conversa: todo elemento com `data-whats` abre o popup `#conv` (três passos; opções em `CONFIG.equipe` e
   `CONFIG.precisa`). No fim abre `wa.me` com as respostas na mensagem. Nada é guardado nem enviado a servidor.
   Sem JavaScript, o `href` leva direto ao WhatsApp.
-- Fontes em teste (04/12/2026): a Mayara avalia trocar o corpo para Mozilla Text (aberta, OFL) ou Britanica (paga,
-  Monotype) e pôr os subtítulos em Coftein (paga, Burntilldead). O painel de teste só existe na prévia do Claude
-  (blocos `TESTE:INICIO`/`TESTE:FIM` do código-fonte, que a montagem tira do site publicado). Fonte paga só entra
-  no site com licença de web e o arquivo enviado por ela.
+- De onde vem cada fonte: New Black e Mozilla Text (aberta, OFL) ficam em `assets/fonts/`. A Clash Display vem do
+  endereço da Fontshare (`api.fontshare.com`, no `<head>`), que é quem distribui a fonte; se ela não carregar, o
+  texto cai na New Black. Variáveis no CSS: `--display`, `--clash`, `--body`, `--sub-esc` (tamanho dos subtítulos)
+  e `--ef-esc` (tamanho das frases de efeito). A prévia do Claude leva a Clash embutida, porque lá só entra folha
+  de estilo do Google Fonts.
+- Testadas e não escolhidas em 04/12/2026: Coftein, Britanica e Heliuk (pagas; pedem licença de web) e a Owners,
+  que saiu do corpo.
 - Não reintroduzir fotos em arco ("formato de janela"): a Mayara pediu retângulo de cantos arredondados.
