@@ -39,7 +39,11 @@ Site institucional da MYLAB Marketing. Estático, sem build: `index.html` é o s
   centro tem 100% de opacidade. Cada serviço tem foto em pé (`NOME.jpg`) e deitada (`NOME-h.jpg`).
 - Fundo: gradiente fluido em WebGL (`canvas#g`), fixo atrás do site inteiro.
 - Conversa: todo elemento com `data-whats` abre o popup `#conv` (três passos; opções em `CONFIG.equipe` e
-  `CONFIG.precisa`). No fim abre `wa.me` com as respostas na mensagem. Nada é guardado nem enviado a servidor.
+  `CONFIG.precisa`). No fim abre `wa.me` com as respostas na mensagem e, no mesmo clique, manda as respostas para o
+  sistema da MYLAB (`CONFIG.registro` = `https://app.mylab.marketing/api/contato`, repositório `mylab-portal-do-cliente`,
+  SQL 266), que vira pedido de orçamento "pelo Site" e avisa Mayara e Geovani no Hoje (09/12/2026). O envio é
+  `text/plain` com `keepalive` e nunca segura o WhatsApp: se falhar, nada muda para quem preencheu. O campo escondido
+  `site` é isca de robô. O site em si não guarda nada.
   Sem JavaScript, o `href` leva direto ao WhatsApp.
 - De onde vem cada fonte: New Black e Mozilla Text (aberta, OFL) ficam em `assets/fonts/`. A Clash Display vem do
   endereço da Fontshare (`api.fontshare.com`, no `<head>`), que é quem distribui a fonte; se ela não carregar, o

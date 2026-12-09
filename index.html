@@ -330,6 +330,7 @@ if(location.protocol==='http:'&&/(^|\.)mylab\.marketing$/.test(location.hostname
   .conv .sub{margin-top:12px;color:rgba(242,242,242,.72);line-height:1.45;max-width:38ch}
   .conv .sub a{color:#fff}
   .conv label,.conv .grupo{display:block;margin-top:22px}
+  .conv .isca{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
   .conv label .mono,.conv .grupo > .mono{display:block;margin-bottom:8px}
   .conv input,.conv textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.28);border-radius:0;color:var(--text);font:400 18px/1.4 var(--body);padding:8px 0 10px;outline:0;transition:border-color .25s;resize:none}
   .conv input::placeholder,.conv textarea::placeholder{color:rgba(242,242,242,.32)}
@@ -624,7 +625,8 @@ if(location.protocol==='http:'&&/(^|\.)mylab\.marketing$/.test(location.hostname
 </footer>
 
 <!-- CONVERSA · popup do "Agende uma conversa". Três perguntas e, no fim, o WhatsApp do comercial abre com as respostas.
-     As opções das perguntas ficam em CONFIG, no script logo abaixo. Nada fica guardado no site. -->
+     As opções das perguntas ficam em CONFIG, no script logo abaixo. No mesmo clique, as respostas também vão para o
+     sistema da MYLAB (CONFIG.registro), que avisa o comercial na tela inicial. O site em si não guarda nada. -->
 <div class="conv" id="conv" role="dialog" aria-modal="true" aria-labelledby="convT" hidden>
   <div class="veil" data-fechar></div>
   <form class="box" id="convF" novalidate>
@@ -633,9 +635,10 @@ if(location.protocol==='http:'&&/(^|\.)mylab\.marketing$/.test(location.hostname
 
     <section class="passo" data-passo="1">
       <h2 id="convT">Vamos conversar</h2>
-      <p class="sub">Três perguntas rápidas e a conversa já começa no ponto.</p>
+      <p class="sub">Três perguntas rápidas e a conversa já começa no ponto. As respostas chegam só à equipe da MYLAB.</p>
       <label><span class="mono">Seu nome</span><input name="nome" autocomplete="name"></label>
       <label><span class="mono">WhatsApp</span><input name="fone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(47) 99999-9999"></label>
+      <label class="isca" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
     </section>
 
     <section class="passo" data-passo="2">
@@ -670,6 +673,7 @@ if(location.protocol==='http:'&&/(^|\.)mylab\.marketing$/.test(location.hostname
 /* ===================== CONFIGURAÇÃO ===================== */
 const CONFIG = {
   whatsapp: '5547996188385',   // WhatsApp do comercial: DDI + DDD + número, só dígitos
+  registro: 'https://app.mylab.marketing/api/contato',   // sistema da MYLAB: recebe as respostas e avisa o comercial
   mensagem: 'Olá, MYLAB! Vim pelo site e quero conversar sobre a minha marca.',   // usada em "Prefiro falar direto no WhatsApp"
   /* Perguntas do popup "Agende uma conversa". Para mudar uma opção, é só editar a lista. */
   equipe: ['Só eu', '2 a 5', '6 a 20', '21 a 50', 'Mais de 50'],
@@ -730,6 +734,19 @@ const zap = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}
     f.detalhe.value.trim() ? `*Detalhe:* ${f.detalhe.value.trim()}` : null,
   ].filter(l => l !== null).join('\n');
 
+  /* As respostas também vão ao sistema da MYLAB, que avisa o comercial. Se falhar, o WhatsApp já abriu: nada muda para quem preencheu. */
+  const registra = () => {
+    try {
+      fetch(CONFIG.registro, {
+        method: 'POST', keepalive: true, mode: 'cors', headers: { 'content-type': 'text/plain' },
+        body: JSON.stringify({
+          nome: f.nome.value.trim(), whatsapp: f.fone.value, empresa: f.empresa.value.trim(),
+          pessoas: marcadas(eq)[0] || '', precisa: marcadas(pr), detalhe: f.detalhe.value.trim(), site: f.site.value,
+        }),
+      }).catch(() => {});
+    } catch (e) {}
+  };
+
   const mostra = n => {
     passo = n; const fim = n === 4;
     passos.forEach(p => p.classList.toggle('on', +p.dataset.passo === n));
@@ -761,6 +778,7 @@ const zap = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}
     if (passo < 3) return mostra(passo + 1);
     const url = zap(texto()); link.href = url;
     window.open(url, '_blank', 'noopener');
+    registra();
     mostra(4);
   });
   volta.addEventListener('click', () => mostra(Math.max(1, passo - 1)));
