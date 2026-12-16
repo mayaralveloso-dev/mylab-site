@@ -42,8 +42,12 @@ Site institucional da MYLAB Marketing. Estático, sem build: `index.html` é o s
   `CONFIG.precisa`). No fim abre `wa.me` com as respostas na mensagem e, no mesmo clique, manda as respostas para o
   sistema da MYLAB (`CONFIG.registro` = `https://app.mylab.marketing/api/contato`, repositório `mylab-portal-do-cliente`,
   SQL 266), que vira pedido de orçamento "pelo Site" e avisa Mayara e Geovani no Hoje (09/12/2026). O envio é
-  `text/plain` com `keepalive` e nunca segura o WhatsApp: se falhar, nada muda para quem preencheu. O campo escondido
-  `site` é isca de robô. O site em si não guarda nada.
+  `text/plain` (`sendBeacon`, senão `fetch` com `keepalive`) e nunca segura o WhatsApp: se falhar, nada muda para quem
+  preencheu. Desde 16/12/2026 (SQL 283) o contato vai também ao sair do primeiro passo (`completo: false`): quem deu
+  nome e WhatsApp e não terminou entra no CRM com a etiqueta "Não completo", e o envio final completa o mesmo pedido.
+  O campo escondido `xcampo` é isca de robô (vai como `site` no envio; o nome antigo, `site`, o preenchimento
+  automático do celular podia completar). O site em si não guarda nada. O atalho "Prefiro falar direto no WhatsApp"
+  saiu em 16/12/2026, a pedido da Mayara; a pergunta 3 é um checklist (`.opc.lista`).
   Sem JavaScript, o `href` leva direto ao WhatsApp.
 - De onde vem cada fonte: New Black e Mozilla Text (aberta, OFL) ficam em `assets/fonts/`. A Clash Display vem do
   endereço da Fontshare (`api.fontshare.com`, no `<head>`), que é quem distribui a fonte; se ela não carregar, o

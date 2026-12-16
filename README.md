@@ -32,7 +32,7 @@ O site publica a partir da branch `gh-pages`; a `main` guarda a mesma versão. C
 
 ## Agende uma conversa
 
-Os botões "Agende uma conversa" e "Contato" abrem um popup com três perguntas: nome e WhatsApp, empresa e quantidade de pessoas, o que a pessoa precisa hoje. No fim, o WhatsApp do comercial abre com as respostas escritas na mensagem. O site não guarda nada: as respostas só existem nessa mensagem.
+Os botões "Agende uma conversa" e "Contato" abrem um popup com três perguntas: nome e WhatsApp, empresa e quantidade de pessoas, o que a pessoa precisa hoje. No fim, o WhatsApp do comercial abre com as respostas escritas na mensagem. As respostas também vão para o sistema da MYLAB: quem deixa nome e WhatsApp já entra no CRM, com a etiqueta "Não completo" até terminar as perguntas. O site em si não guarda nada.
 
 ## Fotos: é só salvar com o nome certo
 

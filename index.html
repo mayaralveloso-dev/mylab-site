@@ -634,8 +634,8 @@ if(location.protocol==='http:'&&/(^|\.)mylab\.marketing$/.test(location.hostname
 </footer>
 
 <!-- CONVERSA · popup do "Agende uma conversa". Três perguntas e, no fim, o WhatsApp do comercial abre com as respostas.
-     As opções das perguntas ficam em CONFIG, no script logo abaixo. No mesmo clique, as respostas também vão para o
-     sistema da MYLAB (CONFIG.registro), que avisa o comercial na tela inicial. O site em si não guarda nada. -->
+     As opções das perguntas ficam em CONFIG, no script logo abaixo. Ao sair do primeiro passo e no envio final, as
+     respostas também vão para o sistema da MYLAB (CONFIG.registro), que avisa o comercial na tela inicial. O site em si não guarda nada. -->
 <div class="conv" id="conv" role="dialog" aria-modal="true" aria-labelledby="convT" hidden>
   <div class="veil" data-fechar></div>
   <form class="box" id="convF" novalidate>
@@ -647,7 +647,7 @@ if(location.protocol==='http:'&&/(^|\.)mylab\.marketing$/.test(location.hostname
       <p class="sub">Três perguntas rápidas e a conversa já começa no ponto. As respostas chegam só à equipe da MYLAB.</p>
       <label><span class="mono">Seu nome</span><input name="nome" autocomplete="name"></label>
       <label><span class="mono">WhatsApp</span><input name="fone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(47) 99999-9999"></label>
-      <label class="isca" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
+      <label class="isca" aria-hidden="true">Deixe em branco<input name="xcampo" tabindex="-1" autocomplete="off"></label>
     </section>
 
     <section class="passo" data-passo="2">
@@ -743,16 +743,18 @@ const zap = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}
     f.detalhe.value.trim() ? `*Detalhe:* ${f.detalhe.value.trim()}` : null,
   ].filter(l => l !== null).join('\n');
 
-  /* As respostas também vão ao sistema da MYLAB, que avisa o comercial. Se falhar, o WhatsApp já abriu: nada muda para quem preencheu. */
-  const registra = () => {
+  /* As respostas também vão ao sistema da MYLAB, que avisa o comercial. Vão duas vezes: ao sair do primeiro passo
+     (nome e WhatsApp, `completo: false`: entra no CRM como "Não completo") e no envio final, que completa o mesmo
+     contato. Se falhar, nada muda para quem preenche. */
+  const registra = completo => {
     try {
-      fetch(CONFIG.registro, {
-        method: 'POST', keepalive: true, mode: 'cors', headers: { 'content-type': 'text/plain' },
-        body: JSON.stringify({
-          nome: f.nome.value.trim(), whatsapp: f.fone.value, empresa: f.empresa.value.trim(),
-          pessoas: marcadas(eq)[0] || '', precisa: marcadas(pr), detalhe: f.detalhe.value.trim(), site: f.site.value,
-        }),
-      }).catch(() => {});
+      const corpo = JSON.stringify(completo ? {
+        nome: f.nome.value.trim(), whatsapp: f.fone.value, empresa: f.empresa.value.trim(),
+        pessoas: marcadas(eq)[0] || '', precisa: marcadas(pr), detalhe: f.detalhe.value.trim(), site: f.xcampo.value,
+      } : { nome: f.nome.value.trim(), whatsapp: f.fone.value, completo: false, site: f.xcampo.value });
+      const dados = new Blob([corpo], { type: 'text/plain' });
+      if (navigator.sendBeacon && navigator.sendBeacon(CONFIG.registro, dados)) return;
+      fetch(CONFIG.registro, { method: 'POST', keepalive: true, mode: 'cors', headers: { 'content-type': 'text/plain' }, body: corpo }).catch(() => {});
     } catch (e) {}
   };
 
@@ -784,10 +786,11 @@ const zap = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}
     if (passo === 4) return fecha();
     const x = falta(passo);
     if (x){ erro.textContent = x[1]; if (x[0]) x[0].focus(); return; }
+    if (passo === 1) registra(false);
     if (passo < 3) return mostra(passo + 1);
     const url = zap(texto()); link.href = url;
+    registra(true);
     window.open(url, '_blank', 'noopener');
-    registra();
     mostra(4);
   });
   volta.addEventListener('click', () => mostra(Math.max(1, passo - 1)));
