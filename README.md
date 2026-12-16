@@ -32,7 +32,7 @@ O site publica a partir da branch `gh-pages`; a `main` guarda a mesma versão. C
 
 ## Agende uma conversa
 
-Os botões "Agende uma conversa" e "Contato" abrem um popup com três perguntas: nome e WhatsApp, empresa e quantidade de pessoas, o que a pessoa precisa hoje. No fim, o WhatsApp do comercial abre com as respostas escritas na mensagem. O site não guarda nada: as respostas só existem nessa mensagem. Quem preferir pula as perguntas pelo link "Prefiro falar direto no WhatsApp".
+Os botões "Agende uma conversa" e "Contato" abrem um popup com três perguntas: nome e WhatsApp, empresa e quantidade de pessoas, o que a pessoa precisa hoje. No fim, o WhatsApp do comercial abre com as respostas escritas na mensagem. O site não guarda nada: as respostas só existem nessa mensagem.
 
 ## Fotos: é só salvar com o nome certo
 
